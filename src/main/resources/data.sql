@@ -217,3 +217,52 @@ UPDATE chess_match SET finish = '2025-02-08 10:15:00' WHERE id = 306; -- pierde 
 UPDATE chess_match SET finish = '2025-02-07 10:35:00' WHERE id = 303; -- pierde 5 (F1)
 UPDATE chess_match SET finish = '2025-02-08 11:00:00' WHERE id = 305; -- pierde 4 (F2)
 UPDATE chess_match SET finish = '2024-12-15 10:40:00' WHERE id = 304; -- pierde 6 (F1, viejo)
+
+/*
+Commentary 1
+id: 1
+title: What a fault of White!
+content: In the middlegame, White missed a critical tactical sequence.
+createdAt: 2024-01-10 15:23
+
+El comentario debe estar asociado a la partida con id = 5
+
+El comentario debe estar dirigido al usuario (player) con id = 4
+
+Commentary 2
+id: 2
+title: A promising set of final moves
+content: The endgame technique needs refinement, especially king activity.
+createdAt: 2024-01-11 12:01
+
+El comentario debe estar asociado a la partida con id = 5
+
+El comentario debe estar dirigido al usuario (player) con id = 5
+*/
+
+
+INSERT INTO commentary (id, title, content, created_at, match_id, player_id) VALUES
+    (1, 'What a fault of White!', 'In the middlegame, White missed a critical tactical sequence.', '2024-01-10 15:23', 5, 4),
+    (2, 'A promising set of final moves', 'The endgame technique needs refinement, especially king activity.', '2024-01-11 12:01', 5, 5);
+
+/*EngineEvaluations
+EngineEval 1
+id: 1
+depth: 28
+mateIn: null
+move: 14
+
+Asociada con la partida con id = 5
+
+EngineEval 2
+id: 2
+depth: 32
+mateIn: 4
+move: 23
+
+La evaluación debe estar asociada con la partida con id = 5
+*/
+
+INSERT INTO engine_evaluation (id, depth, mate_in, move, match_id) VALUES
+    (1, 28, NULL, 14, 5),
+    (2, 32, 4, 23, 5);

@@ -4,6 +4,7 @@ import es.us.dp1.chess.tournament.match.ChessMatchRepository;
 
 import java.util.Set;
 
+
 public abstract class TrainingRecommendationAlgorithm {
     ChessMatchRepository repo;
 
